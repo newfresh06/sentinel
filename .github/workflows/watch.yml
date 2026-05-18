@@ -2,7 +2,7 @@ name: Sentinel
 
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '*/10 * * * *'
   workflow_dispatch:
 
 jobs:
@@ -19,6 +19,6 @@ jobs:
           TARGET_URL: ${{ secrets.TARGET_URL }}
           EXPECTED_TEXT: ${{ secrets.EXPECTED_TEXT }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-          SPINS: '500'
-          WORKERS: '20'
+          SPINS: '100'
+          WORKERS: '10'
         run: python scripts/watch.py
