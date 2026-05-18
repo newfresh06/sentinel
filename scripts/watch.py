@@ -71,6 +71,20 @@ def main():
         notify("Target changed!", msg, priority=5, tags="rotating_light,bell")
         print("--- ANOMALIES ---")
         print(json.dumps(anomalies, ensure_ascii=False, indent=2))
+    elif ok == 0:
+        notify(
+            "Sentinel: aucune reponse",
+            f"errors={errors}/{SPINS} - le serveur ne repond plus du tout, a verifier",
+            priority=3,
+            tags="warning",
+        )
+    elif errors > SPINS // 2:
+        notify(
+            "Sentinel: beaucoup d'erreurs",
+            f"errors={errors}/{SPINS} ({int(errors*100/SPINS)}%) - probleme reseau ou rate-limit ?",
+            priority=3,
+            tags="warning",
+        )
 
 
 if __name__ == "__main__":
